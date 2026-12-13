@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+  Google Picker page for LooseQuill ("Open Shared Notebook from Google Drive").
+  Host this file over HTTPS (e.g. the GitHub Pages site) and put its URL in the
+  LQ_GOOGLE_PICKER_URL build setting. The app passes the OAuth token, API key
+  and app ID in the URL fragment (#token=…&key=…&app=…), which browsers never
+  send to the server. The picked folder ID goes back to the app through
+  window.webkit.messageHandlers.picked. Picking a folder is what grants
+  LooseQuill access to it under the drive.file scope.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open a LooseQuill notebook</title>
+<style>body{font:17px -apple-system,system-ui,sans-serif;margin:0;display:flex;align-items:center;justify-content:center;height:100vh;color:#555}</style>
+</head>
+<body>
+<p id="msg">Loading Google Drive…</p>
+<script>
+  const params = new URLSearchParams(location.hash.slice(1));
+  const token = params.get('token'), key = params.get('key'), app = params.get('app');
+  function done(id) {
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.picked) {
+      window.webkit.messageHandlers.picked.postMessage(id || '');
+    }
+  }
+  function onApiLoad() { gapi.load('picker', build); }
+  function build() {
+    const view = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
+      .setIncludeFolders(true).setSelectFolderEnabled(true)
+      .setOwnedByMe(false);
+    const mine = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
+      .setIncludeFolders(true).setSelectFolderEnabled(true).setOwnedByMe(true);
+    new google.picker.PickerBuilder()
+      .setTitle('Choose a LooseQuill notebook folder')
+      .addView(view).addView(mine)
+      .setOAuthToken(token).setDeveloperKey(key).setAppId(app)
+      .setCallback(function (data) {
+        if (data.action === google.picker.Action.PICKED) done(data.docs[0].id);
+        else if (data.action === google.picker.Action.CANCEL) done('');
+      })
+      .build().setVisible(true);
+    document.getElementById('msg').textContent = '';
+  }
+</script>
+<script async defer src="https://apis.google.com/js/api.js" onload="onApiLoad()"></script>
+</body>
+</html>
