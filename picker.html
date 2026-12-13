@@ -26,11 +26,14 @@
 </head>
 <body>
 <p id="msg">Loading Google Drive…</p>
+<p id="diag" style="position:fixed;bottom:4px;left:0;right:0;font-size:11px;color:#999;margin:0"></p>
 <script>
   const params = new URLSearchParams(location.hash.slice(1));
   const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))));
   let token, key, app, ret;
+  const diag = t => { const d = document.getElementById('diag'); if (d) d.textContent += ' ' + t; };
+  window.addEventListener('error', e => diag('err:' + e.message));
 
   if (params.get('access_token') || params.get('error')) {
     // Back from Google with our own token (or an error / cancel).
@@ -65,6 +68,7 @@
   }
   function onApiLoad() { if (token) gapi.load('picker', build); }
   function build() {
+    diag('build token=' + (token ? token.length : 0));
     const shared = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
       .setIncludeFolders(true).setSelectFolderEnabled(true).setOwnedByMe(false);
     const mine = new google.picker.DocsView(google.picker.ViewId.FOLDERS)
@@ -75,6 +79,7 @@
       .setOAuthToken(token).setDeveloperKey(key).setAppId(app)
       .setOrigin(location.origin)
       .setCallback(function (data) {
+        diag('picker:' + data.action);
         if (data.action === google.picker.Action.PICKED) done(data.docs[0].id);
         else if (data.action === google.picker.Action.CANCEL) done('');
       })
