@@ -5,6 +5,7 @@
   LQ_GOOGLE_PICKER_URL build setting. The app passes the OAuth token, API key
   and app ID in the URL fragment (#token=…&key=…&app=…), which browsers never
   send to the server. The picked folder ID goes back to the app through
+  the app's URL scheme (the "ret" value) or, in an embedded web view,
   window.webkit.messageHandlers.picked. Picking a folder is what grants
   LooseQuill access to it under the drive.file scope.
 -->
@@ -20,8 +21,13 @@
 <script>
   const params = new URLSearchParams(location.hash.slice(1));
   const token = params.get('token'), key = params.get('key'), app = params.get('app');
+  const ret = params.get('ret');
   function done(id) {
-    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.picked) {
+    if (ret) {
+      // Opened in the system browser sheet: hand the folder ID back to the app
+      // through its URL scheme (only the folder ID leaves this page).
+      location.href = ret + '?id=' + encodeURIComponent(id || '');
+    } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.picked) {
       window.webkit.messageHandlers.picked.postMessage(id || '');
     }
   }
