@@ -26,7 +26,7 @@
 </head>
 <body>
 <p id="msg">Loading Google Drive…</p>
-<p id="diag" style="position:fixed;bottom:4px;left:0;right:0;font-size:11px;color:#999;margin:0"></p>
+<p id="diag" style="position:fixed;bottom:60px;left:0;right:0;font-size:13px;color:#c00;margin:0;z-index:2147483647;background:#fffc;word-break:break-all"></p>
 <script>
   const params = new URLSearchParams(location.hash.slice(1));
   const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -34,6 +34,8 @@
   let token, key, app, ret;
   const diag = t => { const d = document.getElementById('diag'); if (d) d.textContent += ' ' + t; };
   window.addEventListener('error', e => diag('err:' + e.message));
+  diag('v3 hash=' + [...params.keys()].join(','));
+  setTimeout(() => { const f = document.querySelector('iframe'); diag('iframes=' + document.querySelectorAll('iframe').length + (f ? ' ' + f.offsetWidth + 'x' + f.offsetHeight + ' ' + (f.src || '').slice(0, 60) : '')); }, 6000);
 
   if (params.get('access_token') || params.get('error')) {
     // Back from Google with our own token (or an error / cancel).
