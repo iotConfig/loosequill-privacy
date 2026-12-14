@@ -14,7 +14,13 @@ To report a problem, ask a question or suggest a feature, [open an issue here](h
 
 ## Common questions
 
-**Where are my notebooks stored?** On your device, inside the app. Deleting the app deletes them, so export any notebook you want to keep first (long-press it in the library and choose Share as PDF).
+**Where are my notebooks stored?** On your device and, when you're signed in to iCloud, in your own iCloud, so they appear on all your iPhones, iPads and Macs signed in to the same Apple Account. Tap the cloud button in the library to see the sync status or turn iCloud Sync off.
+
+**How do I share a notebook?** Long-press it in the library (or tap Share inside the notebook) and choose Share Notebook…. Enter the person's email, choose View only or Can make changes, and send the invitation. They need an Apple Account and LooseQuill. You can both write on the same page; changes appear within a few seconds. Choose Manage Sharing… to change access or stop sharing.
+
+**My friend uses Android. Can they see my notebook?** Choose Send a Copy to Google Drive. LooseQuill puts a copy in a LooseQuill folder in your Google Drive, which you can share from the app or from Drive. The copy doesn't sync back; choose Update Drive Copy to send your latest changes.
+
+**I deleted a notebook by mistake.** Scroll to the bottom of the library and tap Recently Deleted. Deleted notebooks are kept there for 30 days; tap Restore to bring one back.
 
 **How do I bring notes from another app?** Export them from that app as a PDF, then tap Import PDF in the LooseQuill library. Each PDF page becomes a page you can write on.
 
@@ -26,4 +32,4 @@ To report a problem, ask a question or suggest a feature, [open an issue here](h
 
 ## Privacy
 
-LooseQuill collects no data. Read the [privacy policy](./).
+LooseQuill collects no data; your notebooks stay on your devices and in your own iCloud or Google Drive. Read the [privacy policy](./).
